@@ -1,14 +1,13 @@
 class Solution {
     public String largestOddNumber(String num) {
-        int ans=0;
+        String ans="";
         int n=num.length();
         for(int i=n-1;i>=0;i--){
-            String sub=num.substring(0,i+1);
-            int a=Integer.parseInt(sub);
-            if(a%2!=0){
-                ans=Math.max(ans,a);
+            int ch=num.charAt(i)-'0';
+            if(ch%2!=0){
+                return num.substring(0,i+1);
             }
         }
-        return ans==0?"":String.valueOf(ans);
+        return "";
     }
 }
